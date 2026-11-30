@@ -21,7 +21,7 @@ type CarCardProps = {
 export function CarCard({ car, delivery, onPickupOnly, onOpen }: CarCardProps) {
   const { t, locale } = useLocale();
   const displayName = getDisplayName(Number(car.id), car.name, locale);
-  const { carClass, year, seats } = getCarFeatures(Number(car.id), car.name);
+  const { carClass, year, seats, fourWheelDrive } = getCarFeatures(Number(car.id), car.name);
   const carClassLabel = locale === "en" ? CAR_CLASS_EN[carClass] : carClass;
   const isLowPrice = LOW_PRICE_CAR_IDS.has(Number(car.id));
 
@@ -76,9 +76,9 @@ export function CarCard({ car, delivery, onPickupOnly, onOpen }: CarCardProps) {
 
       <div className="relative">
         <CarPhoto carId={car.id} alt={displayName} icon={classIcon[car.classKey]} className="aspect-[4/3] w-full" />
-        {seats === 7 && (
+        {(seats === 7 || fourWheelDrive) && (
           <span className="absolute right-3 top-3 z-10 rounded-md bg-white px-2.5 py-0.5 text-[11px] font-medium text-gray-900">
-            {t.cars.seats(7)}
+            {[seats === 7 ? t.cars.seats(7) : null, fourWheelDrive ? "4x4" : null].filter(Boolean).join(" · ")}
           </span>
         )}
         {isLowPrice && (

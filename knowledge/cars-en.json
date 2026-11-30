@@ -8,7 +8,8 @@
     "Премиум": "Premium",
     "Кабриолет": "Convertible",
     "Родстер": "Roadster",
-    "Комфорт": "Comfort"
+    "Комфорт": "Comfort",
+    "Внедорожник": "SUV"
   },
   "bodyType": {
     "хэтчбек": "hatchback",
@@ -38,7 +39,8 @@
     "2.0 турбо бензин (190 л.с.)": "2.0 turbo petrol (190 hp)",
     "2.4 дизель": "2.4 diesel",
     "автомат": "automatic",
-    "электро (340 л.с.)": "electric (340 hp)"
+    "электро (340 л.с.)": "electric (340 hp)",
+    "2.0 Bi-Turbo дизель": "2.0 Bi-Turbo diesel"
   },
   "featureLabel": {
     "7 мест (кожа)": "7 seats (leather)",
@@ -83,7 +85,8 @@
     "Двери «крыло-ножницы»": "Scissor-wing doors",
     "Цифровая приборная панель": "Digital instrument cluster",
     "Камеры и парктроники": "Cameras and parking sensors",
-    "Ассистенты водителя": "Driver assistance"
+    "Ассистенты водителя": "Driver assistance",
+    "10-ступенчатый автомат": "10-speed automatic"
   },
   "highlight": {
     "Жёлтый": "Yellow",
@@ -102,7 +105,8 @@
     "AMG · Кабриолет": "AMG · Convertible",
     "Электро · Родстер": "Electric · Roadster",
     "Новый 2025": "New 2025",
-    "Новый кузов": "New model"
+    "Новый кузов": "New model",
+    "4x4 · 360°": "4x4 · 360°"
   },
   "description": {
     "Компактный и максимально экономичный хэтчбек — идеальный вариант для бюджетных поездок по Пхукету. Лёгкий в управлении, манёвренный.": "A compact and ultra-efficient hatchback — ideal for budget trips around Phuket. Easy to drive and nimble.",
@@ -137,7 +141,8 @@
     "Футуристичный электрический родстер с ярким дизайном и дверями в стиле «крыло-ножницы». Двухместный салон, мгновенный разгон и открытая крыша делают MG Cyberster идеальным автомобилем для эффектных поездок по Пхукету.": "A futuristic electric roadster with a striking design and scissor-wing doors. A two-seat cabin, instant acceleration, and an open roof make the MG Cyberster the perfect car for unforgettable rides around Phuket.",
     "Новый спортивный седан 2025 года. Камеры 360°, кожаный салон, CarPlay и климат-контроль.": "A new 2025 sporty sedan. 360° cameras, leather interior, CarPlay and climate control.",
     "Хэтчбек 2024 года с турбомотором — бодрый и экономичный. Ассистенты водителя, CarPlay, камера заднего вида и парктроники.": "A 2024 turbocharged hatchback — lively and fuel-efficient. Driver assistance, CarPlay, rear-view camera and parking sensors.",
-    "Хэтчбек 2024 года в новом кузове. Кожаный салон, Bluetooth и CarPlay, камера заднего вида и бесключевой доступ.": "A 2024 hatchback in the new body style. Leather interior, Bluetooth and CarPlay, rear-view camera and keyless entry."
+    "Хэтчбек 2024 года в новом кузове. Кожаный салон, Bluetooth и CarPlay, камера заднего вида и бесключевой доступ.": "A 2024 hatchback in the new body style. Leather interior, Bluetooth and CarPlay, rear-view camera and keyless entry.",
+    "Флагманский 7-местный внедорожник 2024 года в максимальной комплектации, пробег всего 12 000 км. Полный привод 4x4, дизель 2.0 Bi-Turbo с 10-ступенчатым автоматом, камеры 360° и панорамная крыша.": "Flagship 7-seat 2024 SUV in top trim with only 12,000 km on the clock. 4x4, 2.0 Bi-Turbo diesel with a 10-speed automatic, 360° cameras and a panoramic roof."
   },
   "transmission": {
     "Автомат": "Automatic",

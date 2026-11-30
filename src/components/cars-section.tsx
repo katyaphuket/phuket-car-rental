@@ -22,7 +22,11 @@ import { RuAccessBanner, RuAccessFallback, useLooksLikeRuUser } from "./ru-acces
 function matchesFilters(car: Car, filters: FleetFiltersState, totalPrice: number) {
   if (filters.classes.length > 0) {
     const { carClass, seats } = getCarFeatures(Number(car.id), car.name);
-    const carGroup = carClass === "Эконом" || carClass === "Эконом+" || carClass === "Эконом Top" || carClass === "Комфорт" ? "Эконом" : carClass;
+    const carGroup = carClass === "Эконом" || carClass === "Эконом+" || carClass === "Эконом Top" || carClass === "Комфорт"
+        ? "Эконом"
+        : carClass === "Внедорожник"
+          ? "Кроссовер"
+          : carClass;
     const seatsMatch = filters.classes.includes("seats7") && seats === 7;
     const classMatch = (filters.classes as string[]).includes(carGroup);
     if (!seatsMatch && !classMatch) return false;

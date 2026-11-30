@@ -7,7 +7,7 @@ export type Feature = {
   label: string; // подпись
 };
 
-export type CarClass = "Эконом" | "Эконом+" | "Эконом Top" | "Комфорт" | "Кроссовер" | "Пикап" | "Премиум" | "Кабриолет" | "Родстер";
+export type CarClass = "Эконом" | "Эконом+" | "Эконом Top" | "Комфорт" | "Кроссовер" | "Внедорожник" | "Пикап" | "Премиум" | "Кабриолет" | "Родстер";
 
 export type CarFeatures = {
   displayName: string; // отображаемое название машины (вместо car_name из RentProg)
@@ -19,6 +19,7 @@ export type CarFeatures = {
   drive: string; // передний / задний / полный
   engine: string; // например "1.2 бензин" или "2.0 турбо дизель"
   seats?: number; // если не 5 — указываем явно
+  fourWheelDrive?: boolean; // флажок «4x4» на карточке
   highlight?: string; // особая фишка для бейджа на фото: "Люк", "Гибрид", "360°" и т.д.
   color?: string; // цвет — чтобы различать одинаковые машины; уже добавлен в displayName («MG3 — красная»)
 };
