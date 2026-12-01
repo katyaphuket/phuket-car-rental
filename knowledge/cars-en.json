@@ -40,7 +40,8 @@
     "2.4 дизель": "2.4 diesel",
     "автомат": "automatic",
     "электро (340 л.с.)": "electric (340 hp)",
-    "2.0 Bi-Turbo дизель": "2.0 Bi-Turbo diesel"
+    "2.0 Bi-Turbo дизель": "2.0 Bi-Turbo diesel",
+    "2.0 бензин (165 л.с.)": "2.0 petrol (165 hp)"
   },
   "featureLabel": {
     "7 мест (кожа)": "7 seats (leather)",
@@ -86,7 +87,8 @@
     "Цифровая приборная панель": "Digital instrument cluster",
     "Камеры и парктроники": "Cameras and parking sensors",
     "Ассистенты водителя": "Driver assistance",
-    "10-ступенчатый автомат": "10-speed automatic"
+    "10-ступенчатый автомат": "10-speed automatic",
+    "Двигатель 2.0 (165 л.с.)": "2.0 engine (165 hp)"
   },
   "highlight": {
     "Жёлтый": "Yellow",
@@ -106,7 +108,8 @@
     "Электро · Родстер": "Electric · Roadster",
     "Новый 2025": "New 2025",
     "Новый кузов": "New model",
-    "4x4 · 360°": "4x4 · 360°"
+    "4x4 · 360°": "4x4 · 360°",
+    "165 л.с.": "165 hp"
   },
   "description": {
     "Компактный и максимально экономичный хэтчбек — идеальный вариант для бюджетных поездок по Пхукету. Лёгкий в управлении, манёвренный.": "A compact and ultra-efficient hatchback — ideal for budget trips around Phuket. Easy to drive and nimble.",
@@ -142,7 +145,8 @@
     "Новый спортивный седан 2025 года. Камеры 360°, кожаный салон, CarPlay и климат-контроль.": "A new 2025 sporty sedan. 360° cameras, leather interior, CarPlay and climate control.",
     "Хэтчбек 2024 года с турбомотором — бодрый и экономичный. Ассистенты водителя, CarPlay, камера заднего вида и парктроники.": "A 2024 turbocharged hatchback — lively and fuel-efficient. Driver assistance, CarPlay, rear-view camera and parking sensors.",
     "Хэтчбек 2024 года в новом кузове. Кожаный салон, Bluetooth и CarPlay, камера заднего вида и бесключевой доступ.": "A 2024 hatchback in the new body style. Leather interior, Bluetooth and CarPlay, rear-view camera and keyless entry.",
-    "Флагманский 7-местный внедорожник 2024 года в максимальной комплектации, пробег всего 12 000 км. Полный привод 4x4, дизель 2.0 Bi-Turbo с 10-ступенчатым автоматом, камеры 360° и панорамная крыша.": "Flagship 7-seat 2024 SUV in top trim with only 12,000 km on the clock. 4x4, 2.0 Bi-Turbo diesel with a 10-speed automatic, 360° cameras and a panoramic roof."
+    "Флагманский 7-местный внедорожник 2024 года в максимальной комплектации, пробег всего 12 000 км. Полный привод 4x4, дизель 2.0 Bi-Turbo с 10-ступенчатым автоматом, камеры 360° и панорамная крыша.": "Flagship 7-seat 2024 SUV in top trim with only 12,000 km on the clock. 4x4, 2.0 Bi-Turbo diesel with a 10-speed automatic, 360° cameras and a panoramic roof.",
+    "Спортивный хэтчбек с мощным двигателем 2.0 на 165 л.с. — динамичный в городе и уверенный на трассе. Кожаный салон, Bluetooth и тонировка.": "A sporty hatchback with a punchy 2.0 engine (165 hp) — lively in town and confident on the highway. Leather interior, Bluetooth and tinted windows."
   },
   "transmission": {
     "Автомат": "Automatic",
