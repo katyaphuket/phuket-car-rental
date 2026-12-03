@@ -29,6 +29,7 @@ import {
   parseExtension,
   parseSum,
   phuketDay,
+  toSatang,
   rentprogDealId,
   shortDay,
   uniqueAccruals,
@@ -332,7 +333,7 @@ export function createEngine(deps: EngineDeps) {
     const rows = uniqueAccruals(existing).filter((r) => r.leadId === deal.leadId);
     const net = rows.reduce((total, r) => total + r.base * r.fraction, 0);
     if (net !== 0 && deal.share) {
-      await writeAccruals(existing, accrualsFor(deal, -net, deal.share, "Правка", day, `${deal.leadId}:retired`));
+      await writeAccruals(existing, accrualsFor(deal, -toSatang(net), deal.share, "Правка", day, `${deal.leadId}:retired`));
     }
     deal.state = "cancelled";
     deal.note = "Нашлась сделка в amoCRM";
@@ -579,16 +580,17 @@ export function createEngine(deps: EngineDeps) {
           leadId: deal.leadId,
           car: deal.car,
           type: "Правка",
-          base: -item.base,
+          base: -toSatang(item.base),
           person,
           fraction: 1,
-          amount: -item.amount,
+          amount: -toSatang(item.amount),
           key: `${deal.leadId}:fix${fixNumber}:out`,
         }));
     return {
       rows,
       fixNumber: rows.filter((r) => r.type === "Правка").length + 1,
-      totalBase: [...net.values()].reduce((sum, item) => sum + item.base, 0),
+      // 0.8 and 0.2 do not add up exactly in floating point, and a stray fraction would look like a changed sum.
+      totalBase: toSatang([...net.values()].reduce((sum, item) => sum + item.base, 0)),
       reversal,
     };
   }
@@ -866,7 +868,7 @@ export function createEngine(deps: EngineDeps) {
   // Monthly rentals compare against what was actually paid so far, not the whole contract.
   function countedRent(deal: Deal, existing: Accrual[]) {
     if (!deal.monthlySum) return deal.rent;
-    return uniqueAccruals(existing).filter((r) => r.leadId === deal.leadId).reduce((total, r) => total + r.base * r.fraction, 0);
+    return toSatang(uniqueAccruals(existing).filter((r) => r.leadId === deal.leadId).reduce((total, r) => total + r.base * r.fraction, 0));
   }
 
   function earlyPrompt(deal: Deal, existing: Accrual[]) {
@@ -1022,7 +1024,7 @@ export function createEngine(deps: EngineDeps) {
 
     const byDeal = new Map<number, Accrual[]>();
     for (const r of month) byDeal.set(r.leadId, [...(byDeal.get(r.leadId) ?? []), r]);
-    const shareNote = (deal: Deal | undefined) => (deal?.share && SHARES[deal.share].split[person.name as never] === 0.5 ? `, ${SHARES[deal.share].label}` : "");
+    const shareNote = (deal: Deal | undefined) => (deal?.share && SHARES[deal.share].split[person.name as never] < 1 ? `, ${SHARES[deal.share].label}` : "");
     const earned = [...byDeal.entries()].map(([leadId, list]) => {
       const deal = deals.find((d) => d.leadId === leadId);
       return `${list[0].car}, ${money(list.reduce((t, r) => t + r.base * r.fraction, 0))}${shareNote(deal)} → ${money(sum(list))}\n${dealLink(leadId)}`;

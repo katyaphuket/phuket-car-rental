@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createEngine, dealIdFromText, type Button, type Store } from "@/lib/payroll/engine";
 import { monthTabCells, monthTabTitle } from "@/lib/payroll/sheets-store";
-import { type Accrual, type AmoLeadRaw, type AmoPairCandidate, type Deal, type Person, type RpBooking, addMonths, findAmoPair, firstMonthlyPayment, isLongRental, nextMonthlyPayment, parseDateRange, parseDay, parseExtension, parseSum, shareFromOptions, uniqueAccruals } from "@/lib/payroll/logic";
+import { type Accrual, type AmoLeadRaw, type AmoPairCandidate, type Deal, type Person, type RpBooking, accrualsFor, addMonths, findAmoPair, firstMonthlyPayment, isLongRental, nextMonthlyPayment, parseDateRange, parseDay, parseExtension, parseSum, shareFromOptions, uniqueAccruals } from "@/lib/payroll/logic";
 
 const OLGA = 1;
 const NATALYA = 2;
@@ -1202,9 +1202,17 @@ describe("разбор ответов", () => {
     expect(parseDateRange("20.12 12.12", "2026-12-01")).toBeNull();
     expect(parseExtension("25.12 8 000", "2026-12-01")).toEqual({ end: "2026-12-25", sum: 8000 });
   });
+  it("80/20 делит 5% точно", () => {
+    const deal = { leadId: 1, car: "Veloz", name: "Камил", start: "2026-11-15", end: "2026-11-27" };
+    const split = (share: "n8" | "o8") => Object.fromEntries(accrualsFor(deal, 19200, share, "Выдача", deal.start, "1:issue").map((r) => [r.person, r.amount]));
+    expect(split("n8")).toEqual({ "Наталья": 768, "Ольга": 192 });
+    expect(split("o8")).toEqual({ "Ольга": 768, "Наталья": 192 });
+  });
   it("варианты поля Менеджер", () => {
     expect(shareFromOptions(["50/50 Наталья/Ольга"])).toBe("s");
     expect(shareFromOptions(["Екатерина/Дмитрий"])).toBe("d");
+    expect(shareFromOptions(["80/20 Наталья/Ольга"])).toBe("n8");
+    expect(shareFromOptions(["80/20 Ольга/Наталья"])).toBe("o8");
     expect(shareFromOptions(["Наталья", "Ольга"])).toBe("");
     expect(shareFromOptions(["Другое"])).toBe("");
     expect(shareFromOptions([])).toBe("");

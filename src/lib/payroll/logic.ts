@@ -24,6 +24,8 @@ export const SHARES = {
   o: { label: "Ольга", option: "Ольга", split: { "Ольга": 1 } },
   n: { label: "Наталья", option: "Наталья", split: { "Наталья": 1 } },
   s: { label: "50/50 Наталья и Ольга", option: "50/50 Наталья/Ольга", split: { "Наталья": 0.5, "Ольга": 0.5 } },
+  n8: { label: "80/20 Наталья и Ольга", option: "80/20 Наталья/Ольга", split: { "Наталья": 0.8, "Ольга": 0.2 } },
+  o8: { label: "80/20 Ольга и Наталья", option: "80/20 Ольга/Наталья", split: { "Ольга": 0.8, "Наталья": 0.2 } },
   f: { label: "Офис", option: "Офис", split: { "Офис": 1 } },
   no: { label: "50/50 Наталья и офис", option: "50/50 Наталья/офис", split: { "Наталья": 0.5, "Офис": 0.5 } },
   oo: { label: "50/50 Ольга и офис", option: "50/50 Ольга/офис", split: { "Ольга": 0.5, "Офис": 0.5 } },
@@ -143,6 +145,8 @@ export function fieldsFromLead(lead: AmoLeadRaw): LeadFields | null {
   };
 }
 
+export const toSatang = (sum: number) => Math.round(sum * 100) / 100;
+
 // Whole baht per person's share, in satang precision so 50/50 of an odd sum stays exact.
 export function accrualsFor(deal: Pick<Deal, "leadId" | "car" | "name" | "start" | "end">, base: number, share: ShareKey, type: string, date: string, key: string): Accrual[] {
   return Object.entries(SHARES[share].split).map(([person, fraction]) => ({
@@ -153,7 +157,7 @@ export function accrualsFor(deal: Pick<Deal, "leadId" | "car" | "name" | "start"
     base,
     person,
     fraction,
-    amount: Math.round(base * RATE * fraction * 100) / 100,
+    amount: toSatang(base * RATE * fraction),
     key,
     client: deal.name,
     period: `${shortDay(deal.start)}–${shortDay(deal.end)}`,

@@ -1,6 +1,6 @@
 import { createSign } from "node:crypto";
 import type { Store } from "@/lib/payroll/engine";
-import { type Accrual, type Deal, type DealState, type Person, SHARE_KEYS, SHARES, STATE_LABEL, uniqueAccruals } from "@/lib/payroll/logic";
+import { type Accrual, type Deal, type DealState, type Person, SHARE_KEYS, SHARES, STATE_LABEL, toSatang, uniqueAccruals } from "@/lib/payroll/logic";
 
 const TIMEOUT_MS = 15000;
 const SCOPE = "https://www.googleapis.com/auth/spreadsheets";
@@ -317,7 +317,7 @@ export const sheetsStore: Store = {
   async addAccruals(rows) {
     await appendRows(
       TAB_ACCRUALS,
-      rows.map((r) => [r.date, r.date.slice(0, 7), r.leadId, r.car, r.type, r.base, r.person, r.fraction, r.amount, r.key, r.base * r.fraction, accrualLink(r.leadId), r.client ?? "", r.period ?? ""])
+      rows.map((r) => [r.date, r.date.slice(0, 7), r.leadId, r.car, r.type, r.base, r.person, r.fraction, r.amount, r.key, toSatang(r.base * r.fraction), accrualLink(r.leadId), r.client ?? "", r.period ?? ""])
     );
     await ensureMonthTabs([...new Set(rows.map((r) => r.date.slice(0, 7)))]);
   },
